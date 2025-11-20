@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibery - Option 5 (Y2K Cyber)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Orbitron', 'sans-serif'],
+                        mono: ['Share Tech Mono', 'monospace'],
+                    },
+                    colors: {
+                        'cyber-black': '#000000',
+                        'cyber-green': '#00FF41',
+                        'cyber-dim': '#008F11',
+                        'cyber-silver': '#C0C0C0',
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, #003300 1px, transparent 1px), linear-gradient(to bottom, #003300 1px, transparent 1px)",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .scanline {
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+            background-size: 100% 4px;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: 50;
+        }
+        .glitch-text:hover {
+            animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+            color: #00FF41;
+        }
+        @keyframes glitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 2px) }
+            40% { transform: translate(-2px, -2px) }
+            60% { transform: translate(2px, 2px) }
+            80% { transform: translate(2px, -2px) }
+            100% { transform: translate(0) }
+        }
+        .typing-effect {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid #00FF41;
+            width: 0;
+            animation: typing 3s steps(40, end) forwards, blink-caret .75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #00FF41; }
+        }
+        .cyber-reveal {
+            opacity: 0;
+            clip-path: inset(0 100% 0 0);
+            transition: all 0.5s steps(10);
+        }
+        .cyber-reveal.is-visible {
+            opacity: 1;
+            clip-path: inset(0 0 0 0);
+        }
+    </style>
+</head>
+<body class="bg-cyber-black text-cyber-green font-mono selection:bg-cyber-green selection:text-black overflow-x-hidden">
+
+    <div class="scanline"></div>
+
+    <!-- Grid BG -->
+    <div class="fixed inset-0 bg-grid-pattern bg-[length:40px_40px] z-0 opacity-20"></div>
+
+    <nav class="fixed w-full z-40 top-0 border-b border-cyber-dim bg-black/90 backdrop-blur">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="text-xl font-bold tracking-widest uppercase glitch-text cursor-pointer">[ VIBERY_SYS ]</div>
+            
+            <div class="hidden md:flex gap-8 text-xs tracking-[0.2em]">
+                <a href="#studio" class="hover:text-white transition-colors">[ STUDIO ]</a>
+                <a href="#products" class="hover:text-white transition-colors">[ PRODUCTS ]</a>
+                <a href="#resources" class="hover:text-white transition-colors">[ RESOURCES ]</a>
+            </div>
+
+            <a href="#waitlist" class="border border-cyber-green px-4 py-1 text-xs hover:bg-cyber-green hover:text-black transition-colors uppercase tracking-widest">
+                &lt; JOIN_WAITLIST /&gt;
+            </a>
+        </div>
+    </nav>
+
+    <main class="relative z-10 pt-32 pb-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Hero -->
+            <div class="border border-cyber-dim p-8 md:p-16 mb-24 relative">
+                <div class="absolute top-0 left-0 bg-cyber-green text-black px-2 py-1 text-xs font-bold">SYS.READY</div>
+                <div class="absolute top-0 right-0 border-l border-b border-cyber-dim w-8 h-8"></div>
+                <div class="absolute bottom-0 left-0 border-r border-t border-cyber-dim w-8 h-8"></div>
+                <div class="absolute bottom-0 right-0 border-l border-t border-cyber-dim w-8 h-8"></div>
+
+                <div class="mb-8 text-cyber-dim text-xs uppercase tracking-widest">
+                    // INITIALIZING PRODUCT STUDIO PROTOCOLS...<br>
+                    // LOADING AI MODULES...<br>
+                    // COMPLETE.
+                </div>
+
+                <h1 class="text-4xl md:text-7xl font-bold mb-8 uppercase leading-none font-sans">
+                    <div class="typing-effect inline-block">We build products</div><br>
+                    that <span class="bg-cyber-green text-black px-2">learn</span> as they grow.
+                </h1>
+                
+                <p class="text-lg md:text-xl text-cyber-silver max-w-2xl mb-12 border-l-2 border-cyber-dim pl-4 cyber-reveal">
+                    Product studio for the AI era. Where engineers and creators co-build intelligent products that ship.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 cyber-reveal" style="transition-delay: 200ms;">
+                    <a href="#studio" class="bg-cyber-green text-black px-8 py-4 font-bold uppercase hover:bg-white transition-colors text-center tracking-widest">
+                        [ Execute_Studio ]
+                    </a>
+                    <a href="#products" class="border border-cyber-green text-cyber-green px-8 py-4 font-bold uppercase hover:bg-cyber-dim/20 transition-colors text-center tracking-widest">
+                        [ View_Data ]
+                    </a>
+                </div>
+            </div>
+
+            <!-- Philosophy -->
+            <div class="mb-24 text-center">
+                <h2 class="text-3xl md:text-5xl font-bold uppercase mb-4 font-sans glitch-text">We call it Vibe Coding.</h2>
+                <p class="text-cyber-silver text-lg">The art of building systems that learn, automate, and scale — with intent and style.</p>
+            </div>
+
+            <!-- Grid -->
+            <div class="grid md:grid-cols-3 gap-4 mb-24" id="studio">
+                <!-- Card 1 -->
+                <div class="border border-cyber-dim p-8 hover:bg-cyber-dim/10 transition-colors group cyber-reveal">
+                    <div class="text-4xl mb-6 opacity-50 group-hover:opacity-100">01</div>
+                    <h3 class="text-xl font-bold mb-4 uppercase text-white font-sans">Product Studio</h3>
+                    <p class="text-cyber-silver text-sm">We co-build AI-era apps with founders. From 0 to 1, we infuse intelligence into every layer.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="border border-cyber-dim p-8 hover:bg-cyber-dim/10 transition-colors group cyber-reveal" style="transition-delay: 100ms;">
+                    <div class="text-4xl mb-6 opacity-50 group-hover:opacity-100">02</div>
+                    <h3 class="text-xl font-bold mb-4 uppercase text-white font-sans">Vibery Edu</h3>
+                    <p class="text-cyber-silver text-sm">Flagship AI-powered education platform. Redefining how creators teach, learn, and grow.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="border border-cyber-dim p-8 hover:bg-cyber-dim/10 transition-colors group cyber-reveal" style="transition-delay: 200ms;">
+                    <div class="text-4xl mb-6 opacity-50 group-hover:opacity-100">03</div>
+                    <h3 class="text-xl font-bold mb-4 uppercase text-white font-sans">Automation</h3>
+                    <p class="text-cyber-silver text-sm">Micro-SaaS utilities for workflow scaling. We build the tools that build the future.</p>
+                </div>
+            </div>
+
+            <!-- Flagship -->
+            <div class="border border-cyber-green p-1 relative mb-24" id="products">
+                <div class="bg-black border border-cyber-dim p-8 md:p-12">
+                    <div class="flex flex-col md:flex-row gap-12 items-center">
+                        <div class="flex-1">
+                            <div class="text-xs text-cyber-dim uppercase tracking-widest mb-2">Target_Identified</div>
+                            <h2 class="text-4xl font-bold mb-6 uppercase font-sans text-white">Vibery Edu</h2>
+                            <p class="text-cyber-silver mb-8">
+                                An AI-powered education system that adapts to your learning style. It's not just a course; it's a mentor that evolves with you.
+                            </p>
+                            <a href="#" class="text-cyber-green hover:text-white uppercase tracking-widest text-sm">
+                                >> Initialize_Learning_Sequence
+                            </a>
+                        </div>
+                        <div class="w-full md:w-1/3 aspect-square border border-cyber-dim relative flex items-center justify-center bg-cyber-dim/5 overflow-hidden group">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2670&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0" alt="Cyber Code">
+                            <div class="absolute inset-0 bg-cyber-green/10 mix-blend-overlay"></div>
+                            <div class="absolute inset-0 grid grid-cols-2 pointer-events-none">
+                                <div class="border-r border-b border-cyber-dim/20"></div>
+                                <div class="border-b border-cyber-dim/20"></div>
+                                <div class="border-r border-cyber-dim/20"></div>
+                                <div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="text-center max-w-2xl mx-auto border-t border-b border-cyber-dim py-16">
+                <h2 class="text-3xl font-bold uppercase mb-8 font-sans">Stay in the Vibe</h2>
+                <div class="flex gap-2">
+                    <input type="email" placeholder="ENTER_EMAIL_ADDRESS" class="w-full bg-black border border-cyber-dim px-4 py-3 text-cyber-green focus:outline-none focus:border-cyber-green font-mono text-sm">
+                    <button class="bg-cyber-dim text-black px-6 py-3 font-bold uppercase hover:bg-cyber-green transition-colors">SUBMIT</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="border-t border-cyber-dim py-12 bg-black">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-8 text-xs tracking-widest">
+            <div class="col-span-2">
+                <div class="font-bold text-white mb-4">[ VIBERY_SYSTEMS ]</div>
+                <p class="text-cyber-dim">Product studio for the AI era.</p>
+            </div>
+            <div>
+                <div class="text-white mb-4">// LINKS</div>
+                <ul class="space-y-2 text-cyber-silver">
+                    <li><a href="#" class="hover:text-cyber-green">ABOUT</a></li>
+                    <li><a href="#" class="hover:text-cyber-green">STUDIO</a></li>
+                    <li><a href="#" class="hover:text-cyber-green">PRODUCTS</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="text-white mb-4">// CONNECT</div>
+                <ul class="space-y-2 text-cyber-silver">
+                    <li><a href="#" class="hover:text-cyber-green">TWITTER</a></li>
+                    <li><a href="#" class="hover:text-cyber-green">GITHUB</a></li>
+                    <li><a href="#" class="hover:text-cyber-green">EMAIL</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center mt-12 text-cyber-dim text-[10px]">
+            © 2025 VIBERY. ALL SYSTEMS OPERATIONAL.
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.cyber-reveal');
+            elements.forEach((el) => observer.observe(el));
+
+            // Failsafe
+            setTimeout(() => {
+                elements.forEach(el => {
+                    if (!el.classList.contains('is-visible')) {
+                        el.classList.add('is-visible');
+                    }
+                });
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

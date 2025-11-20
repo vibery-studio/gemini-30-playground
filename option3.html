@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibery - Option 3 (Neo-Brutalist)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mono: ['Space Mono', 'monospace'],
+                    },
+                    colors: {
+                        'neo-bg': '#f3f0e9',
+                        'neo-pink': '#ff90e8',
+                        'neo-yellow': '#ffc900',
+                        'neo-blue': '#90e0ff',
+                    },
+                    boxShadow: {
+                        'neo': '5px 5px 0px 0px rgba(0,0,0,1)',
+                        'neo-hover': '2px 2px 0px 0px rgba(0,0,0,1)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .neo-drop {
+            opacity: 0;
+            transform: translateY(-50px) rotate(-2deg);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .neo-drop.is-visible {
+            opacity: 1;
+            transform: translateY(0) rotate(0deg);
+        }
+        .hover-slam:hover {
+            transform: translate(4px, 4px);
+            box-shadow: 1px 1px 0px 0px rgba(0,0,0,1);
+        }
+    </style>
+</head>
+<body class="bg-neo-bg text-black font-mono selection:bg-neo-pink">
+
+    <nav class="fixed w-full z-50 top-0 border-b-4 border-black bg-neo-yellow">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="text-2xl font-bold tracking-tighter border-2 border-black bg-white px-2 py-1 shadow-neo hover:shadow-neo-hover hover:translate-x-[3px] hover:translate-y-[3px] transition-all">VIBERY.APP</a>
+            
+            <div class="hidden md:flex gap-6">
+                <a href="#studio" class="font-bold hover:underline decoration-4 decoration-black underline-offset-4">Studio</a>
+                <a href="#products" class="font-bold hover:underline decoration-4 decoration-black underline-offset-4">Products</a>
+                <a href="#resources" class="font-bold hover:underline decoration-4 decoration-black underline-offset-4">Resources</a>
+                <a href="#about" class="font-bold hover:underline decoration-4 decoration-black underline-offset-4">About</a>
+            </div>
+
+            <a href="#waitlist" class="bg-black text-white font-bold px-6 py-3 shadow-[-4px_4px_0px_0px_#ff90e8] hover:shadow-none hover:translate-x-[-4px] hover:translate-y-[4px] transition-all border-2 border-transparent">JOIN WAITLIST</a>
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Hero -->
+            <div class="bg-white border-4 border-black p-8 md:p-16 shadow-neo mb-20 relative overflow-hidden neo-drop">
+                <div class="absolute top-0 right-0 bg-neo-pink w-32 h-32 border-l-4 border-b-4 border-black flex items-center justify-center">
+                    <span class="text-4xl animate-bounce">⚡</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-bold mb-8 uppercase leading-tight">
+                    We build products<br>
+                    that <span class="bg-neo-blue px-2 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:bg-neo-yellow transition-colors cursor-default">learn</span> as they grow.
+                </h1>
+                <p class="text-xl md:text-2xl mb-10 max-w-2xl border-l-8 border-neo-yellow pl-6 font-bold">
+                    Product studio for the AI era. Where engineers and creators co-build intelligent products that ship.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#studio" class="bg-neo-pink border-4 border-black px-8 py-4 font-bold text-lg shadow-neo hover-slam transition-all text-center">
+                        JOIN THE STUDIO
+                    </a>
+                    <a href="#products" class="bg-white border-4 border-black px-8 py-4 font-bold text-lg shadow-neo hover-slam transition-all text-center">
+                        EXPLORE PRODUCTS
+                    </a>
+                </div>
+            </div>
+
+            <!-- Philosophy -->
+            <div class="mb-20 bg-neo-blue border-4 border-black p-8 md:p-12 shadow-neo transform -rotate-1">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 uppercase">We call it <span class="bg-white px-2">Vibe Coding.</span></h2>
+                <p class="text-xl font-bold">The art of building systems that learn, automate, and scale — with intent and style.</p>
+            </div>
+
+            <!-- Marqueeish Section -->
+            <div class="bg-black text-white border-4 border-black py-6 mb-20 overflow-hidden whitespace-nowrap">
+                <div class="inline-block animate-marquee text-2xl font-bold">
+                    VIBE CODING ⚡ AUTOMATION ⚡ SCALE ⚡ INTENT ⚡ STYLE ⚡ VIBE CODING ⚡ AUTOMATION ⚡ SCALE ⚡ INTENT ⚡ STYLE ⚡
+                </div>
+            </div>
+
+            <!-- Grid -->
+            <div class="grid md:grid-cols-3 gap-8 mb-20" id="studio">
+                <!-- Card 1 -->
+                <div class="bg-neo-yellow border-4 border-black p-8 shadow-neo hover-slam transition-all neo-drop" style="transition-delay: 100ms;">
+                    <div class="bg-white border-2 border-black w-16 h-16 flex items-center justify-center text-3xl mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">🛠️</div>
+                    <h3 class="text-2xl font-bold mb-4 uppercase">Product Studio</h3>
+                    <p class="font-medium">We co-build AI-era apps with founders. From 0 to 1, we infuse intelligence into every layer.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-neo-blue border-4 border-black p-8 shadow-neo hover-slam transition-all neo-drop" style="transition-delay: 200ms;">
+                    <div class="bg-white border-2 border-black w-16 h-16 flex items-center justify-center text-3xl mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">🎓</div>
+                    <h3 class="text-2xl font-bold mb-4 uppercase">Vibery Edu</h3>
+                    <p class="font-medium">Our flagship AI-powered education platform. Redefining how creators teach, learn, and grow.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-neo-pink border-4 border-black p-8 shadow-neo hover-slam transition-all neo-drop" style="transition-delay: 300ms;">
+                    <div class="bg-white border-2 border-black w-16 h-16 flex items-center justify-center text-3xl mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">⚙️</div>
+                    <h3 class="text-2xl font-bold mb-4 uppercase">Automation</h3>
+                    <p class="font-medium">Micro-SaaS utilities for workflow scaling. We build the tools that build the future.</p>
+                </div>
+            </div>
+
+            <!-- Flagship -->
+            <div class="border-4 border-black bg-white p-8 md:p-12 shadow-neo mb-20" id="products">
+                <div class="flex flex-col md:flex-row gap-12 items-center">
+                    <div class="flex-1">
+                        <div class="inline-block bg-black text-white font-bold px-4 py-2 mb-6 transform -rotate-2">FLAGSHIP PRODUCT</div>
+                        <h2 class="text-5xl font-bold mb-6 uppercase">Vibery Edu</h2>
+                        <p class="text-xl font-bold mb-8">An AI-powered education system that adapts to your learning style. It's not just a course; it's a mentor that evolves with you.</p>
+                        <a href="#" class="inline-block bg-neo-yellow border-4 border-black px-8 py-3 font-bold shadow-neo hover:shadow-neo-hover hover:translate-x-[3px] hover:translate-y-[3px] transition-all">EXPLORE NOW</a>
+                    </div>
+                    <div class="flex-1 w-full">
+                        <div class="aspect-video bg-neo-bg border-4 border-black shadow-neo flex items-center justify-center relative overflow-hidden group">
+                            <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2670&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300" alt="Bold Geometric">
+                            <div class="absolute inset-0 bg-neo-pink mix-blend-multiply opacity-20 group-hover:opacity-0 transition-opacity"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="bg-neo-yellow border-4 border-black p-12 text-center shadow-neo mb-20">
+                <h2 class="text-4xl md:text-6xl font-bold mb-8 uppercase">Stay in the Vibe</h2>
+                <p class="text-xl font-bold mb-8">Get early access to our experiments, frameworks, and tools.</p>
+                <div class="flex flex-col md:flex-row justify-center gap-4">
+                    <input type="email" placeholder="ENTER EMAIL..." class="border-4 border-black p-4 w-full md:w-96 font-bold focus:outline-none focus:bg-white transition-colors">
+                    <button class="bg-black text-white font-bold px-8 py-4 border-4 border-black hover:bg-neo-pink hover:text-black transition-colors shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]">SUBSCRIBE</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-white border-t-4 border-black py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-3xl font-bold mb-4">VIBERY.</h3>
+                    <p class="font-bold">Product studio for the AI era.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold underline decoration-4 mb-4">COMPANY</h4>
+                    <ul class="space-y-2 font-bold">
+                        <li><a href="#" class="hover:bg-neo-yellow">ABOUT</a></li>
+                        <li><a href="#" class="hover:bg-neo-yellow">STUDIO</a></li>
+                        <li><a href="#" class="hover:bg-neo-yellow">PRODUCTS</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold underline decoration-4 mb-4">CONNECT</h4>
+                    <ul class="space-y-2 font-bold">
+                        <li><a href="#" class="hover:bg-neo-yellow">TWITTER</a></li>
+                        <li><a href="#" class="hover:bg-neo-yellow">GITHUB</a></li>
+                        <li><a href="#" class="hover:bg-neo-yellow">EMAIL</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t-4 border-black text-center font-bold">
+                © 2025 VIBERY. BUILT WITH AI-FIRST TOOLS.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.neo-drop').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>

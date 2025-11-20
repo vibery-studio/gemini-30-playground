@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibery - Option 7 (Industrial)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@300;400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        mono: ['Chivo Mono', 'monospace'],
+                    },
+                    colors: {
+                        'ind-gray': '#F0F0F0',
+                        'ind-dark': '#111111',
+                        'ind-orange': '#FF4D00',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .tech-slide {
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.5s cubic-bezier(0, 0, 0.2, 1);
+        }
+        .tech-slide.is-visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .loading-bar {
+            width: 0;
+            transition: width 2s linear;
+        }
+        .loading-bar.is-visible {
+            width: 100%;
+        }
+        .blink {
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-ind-gray text-ind-dark font-sans antialiased selection:bg-ind-orange selection:text-white">
+
+    <nav class="fixed w-full z-50 top-0 bg-ind-gray border-b border-ind-dark">
+        <div class="max-w-[1600px] mx-auto h-16 flex items-stretch">
+            <div class="w-64 border-r border-ind-dark flex items-center px-6 font-bold uppercase tracking-tight bg-ind-orange text-white">
+                Vibery_Inc.
+            </div>
+            <div class="flex-1 flex items-center justify-end px-6 gap-8 font-mono text-sm">
+                <a href="#studio" class="hover:underline decoration-ind-orange decoration-2 underline-offset-4">Studio</a>
+                <a href="#products" class="hover:underline decoration-ind-orange decoration-2 underline-offset-4">Products</a>
+                <a href="#resources" class="hover:underline decoration-ind-orange decoration-2 underline-offset-4">Resources</a>
+            </div>
+            <div class="w-48 border-l border-ind-dark flex items-center justify-center font-mono text-xs hover:bg-ind-dark hover:text-white transition-colors cursor-pointer">
+                [ JOIN WAITLIST ]
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-16">
+        
+        <!-- Hero -->
+        <div class="border-b border-ind-dark min-h-[80vh] grid grid-cols-1 md:grid-cols-12">
+            <div class="md:col-span-8 border-r border-ind-dark p-12 md:p-24 flex flex-col justify-between">
+                <div>
+                    <div class="font-mono text-xs mb-4 text-ind-dark/60 tech-slide">REF: VIBERY-2025 // PROD-STUDIO</div>
+                    <h1 class="text-6xl md:text-8xl font-bold uppercase leading-[0.85] tracking-tight mb-12 tech-slide" style="transition-delay: 100ms;">
+                        Products that<br>
+                        <span class="text-ind-orange">learn</span> as they<br>
+                        grow<span class="blink">_</span>
+                    </h1>
+                </div>
+                <div class="flex gap-4 tech-slide" style="transition-delay: 200ms;">
+                    <a href="#studio" class="bg-ind-dark text-white px-8 py-4 font-mono text-sm uppercase hover:bg-ind-orange transition-colors">
+                        Initiate Studio
+                    </a>
+                    <a href="#products" class="border border-ind-dark px-8 py-4 font-mono text-sm uppercase hover:bg-white transition-colors">
+                        Browse Index
+                    </a>
+                </div>
+            </div>
+            <div class="md:col-span-4 bg-white p-8 font-mono text-sm flex flex-col gap-4">
+                <div class="border border-ind-dark p-4 flex-1">
+                    <div class="border-b border-ind-dark pb-2 mb-2 font-bold">STATUS REPORT</div>
+                    <p class="mb-4">Product studio for the AI era. Where engineers and creators co-build intelligent products that ship.</p>
+                    <p>The future of software is adaptive.</p>
+                    <div class="mt-4 h-2 bg-ind-gray border border-ind-dark">
+                        <div class="h-full bg-ind-orange loading-bar"></div>
+                    </div>
+                </div>
+                <div class="border border-ind-dark p-4 h-1/3 flex items-center justify-center bg-ind-gray">
+                    <div class="w-24 h-24 border-4 border-ind-dark rounded-full border-dashed animate-spin duration-[10s]"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Marquee -->
+        <div class="border-b border-ind-dark py-4 overflow-hidden bg-ind-dark text-white font-mono text-sm">
+            <div class="whitespace-nowrap">
+                VIBE CODING // SYSTEM ARCHITECTURE // INTELLIGENT SCALING // AUTOMATION PROTOCOLS // VIBE CODING // SYSTEM ARCHITECTURE // INTELLIGENT SCALING // AUTOMATION PROTOCOLS
+            </div>
+        </div>
+
+        <!-- Philosophy -->
+        <div class="grid grid-cols-1 md:grid-cols-2 border-b border-ind-dark">
+            <div class="p-12 md:p-24 border-r border-ind-dark bg-white">
+                <h2 class="text-4xl font-bold uppercase mb-4">Vibe Coding.</h2>
+            </div>
+            <div class="p-12 md:p-24 font-mono text-lg">
+                The art of building systems that learn, automate, and scale — with intent and style.
+            </div>
+        </div>
+
+        <!-- Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 border-b border-ind-dark" id="studio">
+            <!-- Item 1 -->
+            <div class="border-r border-ind-dark p-12 hover:bg-white transition-colors group h-96 flex flex-col justify-between tech-slide">
+                <div class="font-mono text-xs border border-ind-dark rounded-full w-8 h-8 flex items-center justify-center group-hover:bg-ind-orange group-hover:text-white transition-colors">01</div>
+                <div>
+                    <h3 class="text-2xl font-bold uppercase mb-2">Product Studio</h3>
+                    <p class="font-mono text-sm text-ind-dark/60">We co-build AI-era apps with founders. From 0 to 1, we infuse intelligence into every layer.</p>
+                </div>
+            </div>
+            <!-- Item 2 -->
+            <div class="border-r border-ind-dark p-12 hover:bg-white transition-colors group h-96 flex flex-col justify-between tech-slide" style="transition-delay: 100ms;">
+                <div class="font-mono text-xs border border-ind-dark rounded-full w-8 h-8 flex items-center justify-center group-hover:bg-ind-orange group-hover:text-white transition-colors">02</div>
+                <div>
+                    <h3 class="text-2xl font-bold uppercase mb-2">Vibery Edu</h3>
+                    <p class="font-mono text-sm text-ind-dark/60">Flagship AI-powered education platform. Redefining how creators teach, learn, and grow.</p>
+                </div>
+            </div>
+            <!-- Item 3 -->
+            <div class="p-12 hover:bg-white transition-colors group h-96 flex flex-col justify-between tech-slide" style="transition-delay: 200ms;">
+                <div class="font-mono text-xs border border-ind-dark rounded-full w-8 h-8 flex items-center justify-center group-hover:bg-ind-orange group-hover:text-white transition-colors">03</div>
+                <div>
+                    <h3 class="text-2xl font-bold uppercase mb-2">Automation</h3>
+                    <p class="font-mono text-sm text-ind-dark/60">Micro-SaaS utilities for workflow scaling. We build the tools that build the future.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flagship -->
+        <div class="grid grid-cols-1 md:grid-cols-12 border-b border-ind-dark min-h-[600px]" id="products">
+            <div class="md:col-span-7 p-12 md:p-24 flex flex-col justify-center border-r border-ind-dark bg-white">
+                <div class="inline-block bg-ind-orange text-white px-2 py-1 font-mono text-xs mb-6">FLAGSHIP_PRODUCT</div>
+                <h2 class="text-5xl font-bold uppercase mb-8">Vibery Edu</h2>
+                <p class="text-xl text-ind-dark/80 mb-12 max-w-xl">
+                    An AI-powered education system that adapts to your learning style. It's not just a course; it's a mentor that evolves with you.
+                </p>
+                <a href="#" class="font-mono text-sm uppercase underline decoration-ind-orange decoration-2 underline-offset-4 hover:bg-ind-orange hover:text-white hover:no-underline px-2 py-1 w-fit transition-all">
+                    Access Platform ->
+                </a>
+            </div>
+            <div class="md:col-span-5 bg-ind-dark p-0 flex items-center justify-center relative overflow-hidden group">
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2670&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-500 grayscale" alt="Industrial Tech">
+                <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 20px 20px;"></div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="p-12 md:p-24 text-center bg-ind-gray">
+            <h2 class="text-4xl font-bold uppercase mb-8">Stay in the Vibe</h2>
+            <div class="max-w-md mx-auto flex border border-ind-dark bg-white">
+                <input type="email" placeholder="EMAIL_ADDRESS" class="flex-1 px-6 py-4 font-mono text-sm focus:outline-none">
+                <button class="bg-ind-dark text-white px-8 font-mono text-sm hover:bg-ind-orange transition-colors">SUBMIT</button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-ind-dark text-white py-16 font-mono text-sm">
+        <div class="max-w-[1600px] mx-auto px-6 grid md:grid-cols-4 gap-12">
+            <div class="col-span-2">
+                <div class="font-bold text-ind-orange mb-4">VIBERY_INC.</div>
+                <p class="text-white/60">Product studio for the AI era.</p>
+            </div>
+            <div>
+                <div class="mb-4 text-white/40">DIRECTORY</div>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-ind-orange">About</a></li>
+                    <li><a href="#" class="hover:text-ind-orange">Studio</a></li>
+                    <li><a href="#" class="hover:text-ind-orange">Products</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="mb-4 text-white/40">NETWORK</div>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-ind-orange">Twitter/X</a></li>
+                    <li><a href="#" class="hover:text-ind-orange">GitHub</a></li>
+                    <li><a href="#" class="hover:text-ind-orange">Email</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-[1600px] mx-auto px-6 mt-16 pt-8 border-t border-white/10 text-white/40 text-xs">
+            © 2025 VIBERY. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.tech-slide, .loading-bar').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>

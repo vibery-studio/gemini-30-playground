@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibery - Option 6 (Editorial)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    },
+                    colors: {
+                        'edit-cream': '#F9F7F2',
+                        'edit-dark': '#1A2C24', // Hunter Green
+                        'edit-accent': '#D4AF37', // Gold-ish
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .editorial-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .editorial-fade.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .image-reveal {
+            clip-path: inset(100% 0 0 0);
+            transition: clip-path 1.5s cubic-bezier(0.77, 0, 0.175, 1);
+            will-change: clip-path;
+        }
+        .image-reveal.is-visible {
+            clip-path: inset(0 0 0 0);
+        }
+    </style>
+</head>
+<body class="bg-edit-cream text-edit-dark font-sans antialiased selection:bg-edit-dark selection:text-edit-cream">
+
+    <nav class="fixed w-full z-50 top-0 bg-edit-cream/90 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 h-24 flex items-center justify-between border-b border-edit-dark/10">
+            <div class="text-3xl font-serif italic font-semibold tracking-tight">Vibery.</div>
+            
+            <div class="hidden md:flex gap-12 text-xs font-bold tracking-[0.2em] uppercase">
+                <a href="#studio" class="hover:text-edit-accent transition-colors">Studio</a>
+                <a href="#products" class="hover:text-edit-accent transition-colors">Products</a>
+                <a href="#resources" class="hover:text-edit-accent transition-colors">Resources</a>
+            </div>
+
+            <a href="#waitlist" class="text-xs font-bold uppercase tracking-widest border-b border-edit-dark pb-1 hover:text-edit-accent hover:border-edit-accent transition-colors">
+                Join Waitlist
+            </a>
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-10">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            
+            <!-- Hero -->
+            <div class="grid md:grid-cols-12 gap-12 mb-32 items-end">
+                <div class="md:col-span-8">
+                    <span class="block text-xs font-bold uppercase tracking-[0.2em] text-edit-dark/60 mb-8 editorial-fade">Issue 01 — The AI Era</span>
+                    <h1 class="text-6xl md:text-9xl font-serif leading-[0.9] mb-12 editorial-fade" style="transition-delay: 200ms;">
+                        Products that <span class="italic text-edit-dark/80">learn</span> as they grow.
+                    </h1>
+                    <div class="flex gap-8 items-center editorial-fade" style="transition-delay: 400ms;">
+                        <a href="#studio" class="bg-edit-dark text-edit-cream px-10 py-4 text-sm uppercase tracking-widest hover:bg-black transition-colors">
+                            The Studio
+                        </a>
+                        <a href="#products" class="text-sm uppercase tracking-widest border-b border-edit-dark pb-1 hover:text-edit-accent hover:border-edit-accent transition-colors">
+                            Explore Products
+                        </a>
+                    </div>
+                </div>
+                <div class="md:col-span-4">
+                    <p class="text-lg font-light leading-relaxed text-edit-dark/80 border-l border-edit-dark/20 pl-8 editorial-fade" style="transition-delay: 600ms;">
+                        Product studio for the AI era. Where engineers and creators co-build intelligent products that ship. The future of software is adaptive.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Image Break -->
+            <div class="w-full aspect-[21/9] mb-24 relative overflow-hidden">
+                <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2670&auto=format&fit=crop')] bg-cover bg-center grayscale opacity-80 image-reveal"></div>
+                <div class="absolute inset-0 flex items-center justify-center editorial-fade">
+                    <h2 class="text-4xl md:text-6xl font-serif text-white italic">Vibe Coding.</h2>
+                </div>
+            </div>
+
+            <!-- Philosophy Text -->
+            <div class="grid md:grid-cols-12 gap-12 mb-16">
+                <div class="md:col-span-4 md:col-start-2">
+                    <h3 class="text-2xl font-serif italic mb-4">The Philosophy</h3>
+                </div>
+                <div class="md:col-span-6">
+                    <p class="text-2xl md:text-3xl font-serif leading-relaxed">
+                        "The art of building systems that learn, automate, and scale — with intent and style."
+                    </p>
+                </div>
+            </div>
+
+            <!-- Grid -->
+            <div class="border-t border-edit-dark/10 pt-12 mb-24" id="studio">
+                <div class="grid md:grid-cols-3 gap-12">
+                    <div class="group cursor-pointer editorial-fade">
+                        <div class="aspect-[4/5] mb-6 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=2670&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 image-reveal" alt="Product Studio">
+                            <div class="absolute inset-0 bg-edit-dark/5 group-hover:bg-edit-dark/0 transition-colors"></div>
+                            <div class="absolute bottom-6 left-6 text-4xl font-serif italic text-white mix-blend-difference">01</div>
+                        </div>
+                        <h3 class="text-xl font-bold uppercase tracking-widest mb-3">Product Studio</h3>
+                        <p class="text-edit-dark/60 font-light">We co-build AI-era apps with founders. From 0 to 1, we infuse intelligence into every layer.</p>
+                    </div>
+                    <div class="group cursor-pointer editorial-fade" style="transition-delay: 200ms;">
+                        <div class="aspect-[4/5] mb-6 relative overflow-hidden" style="transition-delay: 200ms;">
+                            <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=2670&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 image-reveal" alt="Vibery Edu">
+                            <div class="absolute inset-0 bg-edit-dark/5 group-hover:bg-edit-dark/0 transition-colors"></div>
+                            <div class="absolute bottom-6 left-6 text-4xl font-serif italic text-white mix-blend-difference">02</div>
+                        </div>
+                        <h3 class="text-xl font-bold uppercase tracking-widest mb-3">Vibery Edu</h3>
+                        <p class="text-edit-dark/60 font-light">Flagship AI-powered education platform. Redefining how creators teach, learn, and grow.</p>
+                    </div>
+                    <div class="group cursor-pointer editorial-fade" style="transition-delay: 400ms;">
+                        <div class="aspect-[4/5] mb-6 relative overflow-hidden" style="transition-delay: 400ms;">
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2670&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 image-reveal" alt="Automation">
+                            <div class="absolute inset-0 bg-edit-dark/5 group-hover:bg-edit-dark/0 transition-colors"></div>
+                            <div class="absolute bottom-6 left-6 text-4xl font-serif italic text-white mix-blend-difference">03</div>
+                        </div>
+                        <h3 class="text-xl font-bold uppercase tracking-widest mb-3">Automation</h3>
+                        <p class="text-edit-dark/60 font-light">Micro-SaaS utilities for workflow scaling. We build the tools that build the future.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature -->
+            <div class="bg-edit-dark text-edit-cream p-12 md:p-24 mb-32" id="products">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-[0.2em] text-edit-cream/60 mb-6">Flagship Product</span>
+                        <h2 class="text-5xl md:text-7xl font-serif italic mb-8">Vibery Edu</h2>
+                        <p class="text-lg font-light text-edit-cream/80 mb-12 leading-relaxed">
+                            An AI-powered education system that adapts to your learning style. It's not just a course; it's a mentor that evolves with you.
+                        </p>
+                        <a href="#" class="text-sm uppercase tracking-widest border-b border-edit-cream pb-1 hover:text-edit-accent hover:border-edit-accent transition-colors">
+                            Read the Story
+                        </a>
+                    </div>
+                    <div class="relative">
+                        <div class="aspect-square border border-edit-cream/20 rounded-full flex items-center justify-center overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=2670&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-60 hover:opacity-100 transition-opacity duration-700" alt="Team">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <h2 class="text-4xl font-serif italic mb-8">Stay in the Vibe</h2>
+                <p class="text-edit-dark/60 mb-10">Get early access to our experiments, frameworks, and tools.</p>
+                <form class="border-b border-edit-dark flex">
+                    <input type="email" placeholder="Your email address" class="w-full bg-transparent py-4 focus:outline-none placeholder-edit-dark/40">
+                    <button class="text-xs font-bold uppercase tracking-widest hover:text-edit-accent">Subscribe</button>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="border-t border-edit-dark/10 py-16">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 grid md:grid-cols-4 gap-12">
+            <div class="col-span-2">
+                <h3 class="text-2xl font-serif italic mb-4">Vibery.</h3>
+                <p class="text-edit-dark/60 text-sm">Product studio for the AI era.</p>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest mb-6">Company</h4>
+                <ul class="space-y-3 text-sm text-edit-dark/80">
+                    <li><a href="#" class="hover:text-edit-accent hover:italic transition-all">About</a></li>
+                    <li><a href="#" class="hover:text-edit-accent hover:italic transition-all">Studio</a></li>
+                    <li><a href="#" class="hover:text-edit-accent hover:italic transition-all">Products</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest mb-6">Connect</h4>
+                <ul class="space-y-3 text-sm text-edit-dark/80">
+                    <li><a href="#" class="hover:text-edit-accent hover:italic transition-all">Twitter/X</a></li>
+                    <li><a href="#" class="hover:text-edit-accent hover:italic transition-all">GitHub</a></li>
+                    <li><a href="#" class="hover:text-edit-accent hover:italic transition-all">Email</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 md:px-12 mt-16 pt-8 border-t border-edit-dark/10 text-center text-xs uppercase tracking-widest text-edit-dark/40">
+            © 2025 Vibery. Built with AI-first tools.
+        </div>
+    </footer>
+
+    <script>
+        // Robust Observer with fallback
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -50px 0px', // Trigger when element is 50px from entering viewport (wait, no, we want it to trigger AS it enters or slightly before. Let's use 0px)
+            // Actually, if we want it to trigger *easily*, we should use a positive margin or 0.
+            // Let's use 0px but threshold 0.
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target); // Stop observing once visible
+                }
+            });
+        }, observerOptions);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.editorial-fade, .image-reveal');
+            elements.forEach((el) => observer.observe(el));
+
+            // Failsafe: Force reveal after 3 seconds if something goes wrong
+            setTimeout(() => {
+                elements.forEach(el => {
+                    if (!el.classList.contains('is-visible')) {
+                        el.classList.add('is-visible');
+                    }
+                });
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

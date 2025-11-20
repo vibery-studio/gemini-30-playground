@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibery - Option 4 (Cinematic)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                    },
+                    colors: {
+                        'aurora-bg': '#020617',
+                        'aurora-green': '#4ade80',
+                        'aurora-blue': '#60a5fa',
+                        'aurora-purple': '#c084fc',
+                    },
+                    backgroundImage: {
+                        'aurora-gradient': 'linear-gradient(to right bottom, #4ade80, #60a5fa, #c084fc)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .aurora-glow {
+            background: conic-gradient(from 180deg at 50% 50%, #2a8af6 0deg, #a853ba 180deg, #e92a67 360deg);
+            filter: blur(75px);
+            opacity: 0.2;
+        }
+        .cinematic-fade {
+            opacity: 0;
+            filter: blur(10px);
+            transform: scale(0.95);
+            transition: all 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .cinematic-fade.is-visible {
+            opacity: 1;
+            filter: blur(0);
+            transform: scale(1);
+        }
+        .zoom-in-bg {
+            animation: zoomIn 20s ease-out forwards;
+        }
+        @keyframes zoomIn {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="bg-aurora-bg text-slate-200 font-sans antialiased overflow-x-hidden">
+
+    <!-- Aurora Background -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute top-[-20%] left-[20%] w-[800px] h-[800px] aurora-glow animate-pulse"></div>
+        <div class="absolute bottom-[-20%] right-[20%] w-[600px] h-[600px] aurora-glow" style="animation-delay: 2s"></div>
+    </div>
+
+    <nav class="fixed w-full z-50 top-0 backdrop-blur-md border-b border-white/5 bg-aurora-bg/50">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="text-2xl font-semibold tracking-tight text-white">Vibery</div>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-slate-400">
+                <a href="#studio" class="hover:text-white transition-colors">Studio</a>
+                <a href="#products" class="hover:text-white transition-colors">Products</a>
+                <a href="#resources" class="hover:text-white transition-colors">Resources</a>
+                <a href="#about" class="hover:text-white transition-colors">About</a>
+            </div>
+            <a href="#waitlist" class="px-5 py-2 text-sm font-medium text-white bg-white/10 rounded-full hover:bg-white/20 transition-all border border-white/10">Waitlist</a>
+        </div>
+    </nav>
+
+    <main class="relative z-10">
+        
+        <!-- Hero -->
+        <section class="min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20 pb-32">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-slate-300 mb-12 backdrop-blur-sm cinematic-fade">
+                <span class="w-2 h-2 rounded-full bg-aurora-green shadow-[0_0_10px_#4ade80]"></span>
+                Product Studio for the AI Era
+            </div>
+            
+            <h1 class="text-6xl md:text-8xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-white/40 mb-8 max-w-5xl cinematic-fade" style="transition-delay: 200ms;">
+                We build products that learn as they grow.
+            </h1>
+            
+            <p class="text-xl text-slate-400 max-w-2xl mb-12 leading-relaxed cinematic-fade" style="transition-delay: 400ms;">
+                Where engineers and creators co-build intelligent products that ship. The future of software is adaptive.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-6 cinematic-fade" style="transition-delay: 600ms;">
+                <a href="#studio" class="px-8 py-4 bg-white text-black font-semibold rounded-full hover:bg-slate-200 transition-colors">
+                    Join the Studio
+                </a>
+                <a href="#products" class="px-8 py-4 bg-transparent border border-white/20 text-white font-semibold rounded-full hover:bg-white/5 transition-colors">
+                    Explore Products
+                </a>
+            </div>
+        </section>
+
+        <!-- Philosophy -->
+        <section class="py-24 border-y border-white/5 bg-white/[0.02]">
+            <div class="max-w-4xl mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">We call it <span class="text-transparent bg-clip-text bg-gradient-to-r from-aurora-green to-aurora-blue">vibe coding.</span></h2>
+                <p class="text-xl text-slate-400">The art of building systems that learn, automate, and scale — with intent and style.</p>
+            </div>
+        </section>
+
+        <!-- Features Grid -->
+        <section class="py-32" id="studio">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="p-8 rounded-2xl bg-white/5 border border-white/5 hover:border-white/10 transition-colors group cinematic-fade" style="transition-delay: 100ms;">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-500/20 to-purple-500/20 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">🛠️</div>
+                        <h3 class="text-xl font-semibold text-white mb-3">Product Studio</h3>
+                        <p class="text-slate-400">We co-build AI-era apps with founders. From 0 to 1, we infuse intelligence into every layer.</p>
+                    </div>
+                    <div class="p-8 rounded-2xl bg-white/5 border border-white/5 hover:border-white/10 transition-colors group cinematic-fade" style="transition-delay: 200ms;">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-green-500/20 to-emerald-500/20 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">🎓</div>
+                        <h3 class="text-xl font-semibold text-white mb-3">Vibery Edu</h3>
+                        <p class="text-slate-400">Flagship AI-powered education platform. Redefining how creators teach, learn, and grow.</p>
+                    </div>
+                    <div class="p-8 rounded-2xl bg-white/5 border border-white/5 hover:border-white/10 transition-colors group cinematic-fade" style="transition-delay: 300ms;">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-orange-500/20 to-red-500/20 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">⚙️</div>
+                        <h3 class="text-xl font-semibold text-white mb-3">Automation</h3>
+                        <p class="text-slate-400">Micro-SaaS utilities for workflow scaling. We build the tools that build the future.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flagship -->
+        <section class="py-24 relative" id="products">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="relative rounded-3xl overflow-hidden border border-white/10 bg-white/5 p-12">
+                    <div class="absolute inset-0 bg-gradient-to-r from-aurora-purple/10 to-transparent"></div>
+                    <div class="relative z-10 grid md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <div class="text-aurora-green text-sm font-bold uppercase tracking-wider mb-4">Flagship Product</div>
+                            <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Vibery Edu</h2>
+                            <p class="text-lg text-slate-400 mb-8">
+                                An AI-powered education system that adapts to your learning style. It's not just a course; it's a mentor that evolves with you.
+                            </p>
+                            <a href="#" class="text-white font-semibold hover:text-aurora-green transition-colors">Explore Vibery Edu →</a>
+                        </div>
+                        <div class="aspect-video rounded-xl bg-black/40 border border-white/10 flex items-center justify-center overflow-hidden relative group">
+                            <img src="https://images.unsplash.com/photo-1532767153582-b1a0e5145009?q=80&w=2670&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-700" alt="Cinematic Abstract">
+                            <div class="absolute inset-0 bg-gradient-to-t from-aurora-bg/80 to-transparent"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="py-32 text-center">
+            <div class="max-w-3xl mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-8">Stay in the Vibe</h2>
+                <p class="text-xl text-slate-400 mb-12">Get early access to our experiments, frameworks, and tools.</p>
+                <form class="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
+                    <input type="email" placeholder="Enter your email" class="flex-1 bg-white/5 border border-white/10 rounded-full px-6 py-3 text-white focus:outline-none focus:border-aurora-blue transition-colors">
+                    <button class="bg-white text-black font-bold rounded-full px-8 py-3 hover:bg-slate-200 transition-colors">Subscribe</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-12 border-t border-white/5 bg-black/40">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12">
+            <div class="col-span-2">
+                <h3 class="text-xl font-bold text-white mb-4">Vibery.</h3>
+                <p class="text-slate-500">Product studio for the AI era.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Company</h4>
+                <ul class="space-y-2 text-slate-400 text-sm">
+                    <li><a href="#" class="hover:text-white">About</a></li>
+                    <li><a href="#" class="hover:text-white">Studio</a></li>
+                    <li><a href="#" class="hover:text-white">Products</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Connect</h4>
+                <ul class="space-y-2 text-slate-400 text-sm">
+                    <li><a href="#" class="hover:text-white">Twitter/X</a></li>
+                    <li><a href="#" class="hover:text-white">GitHub</a></li>
+                    <li><a href="#" class="hover:text-white">Email</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 mt-12 pt-8 border-t border-white/5 text-center text-slate-600 text-sm">
+            <p>&copy; 2025 Vibery. Built with AI-first tools.</p>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.cinematic-fade').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
